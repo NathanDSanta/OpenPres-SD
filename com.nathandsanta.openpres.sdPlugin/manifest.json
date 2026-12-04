@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "OpenPres",
-	"Version": "0.1.0.0",
+	"Version": "0.7.0.0",
 	"Author": "OpenPres",
 	"Description": "Control OpenPres from your Stream Deck: next and previous slide, clear, go live, props, cameras, media, timers and Bible passages. Keys show what is on screen.",
 	"URL": "https://github.com/NathanDSanta/OpenPres",

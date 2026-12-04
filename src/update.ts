@@ -1,22 +1,18 @@
 /**
  * Checks for a newer plugin among this repository's releases on GitHub (OpenPres-SD): stable
  * ones (0.8.0), and betas (0.8.0.2 beta) when the server follows the beta program. Asked when
- * the plugin starts, then once a day. A plugin that isn't from a release (built by hand)
- * doesn't ask.
+ * the plugin starts, then once a day. A plugin built from source asks too: its manifest says
+ * the stable it was built from (scripts/release/set-version.mjs).
  */
 
 const RELEASES = process.env.OPENPRES_UPDATE_URL || "https://api.github.com/repos/NathanDSanta/OpenPres-SD/releases?per_page=30";
 const DAY = 24 * 60 * 60 * 1000;
-/** The version in the repository's manifest: releases write theirs before packing. */
-const TEST_BUILD = "0.1.0";
 
 export interface UpdateInfo {
 	/** This plugin's version ("0.7.0", or "0.7.0.3 beta"). */
 	current: string;
 	/** Betas are offered too (the server follows the beta program). */
 	beta: boolean;
-	/** Not from a release: it doesn't check. */
-	test_build: boolean;
 	/** A newer version, and where to get it. */
 	latest: string | null;
 	url: string | null;
@@ -60,7 +56,7 @@ export class UpdateCheck {
 	) {
 		// Stream Deck versions have four parts: "0.7.0.0", or "0.7.0.3" for a beta.
 		const current = displayVersion(pluginVersion);
-		this.info = { current, beta: false, test_build: current === TEST_BUILD, latest: null, url: null, checked_at_ms: null, error: "" };
+		this.info = { current, beta: false, latest: null, url: null, checked_at_ms: null, error: "" };
 	}
 
 	/** The server joined or left the beta program: look again. */
@@ -69,7 +65,7 @@ export class UpdateCheck {
 	}
 
 	start() {
-		if (this.info.test_build || this.timer) return;
+		if (this.timer) return;
 		void this.check();
 		this.timer = setInterval(() => void this.check(), DAY);
 		this.timer.unref?.();

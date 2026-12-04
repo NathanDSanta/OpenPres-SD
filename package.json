@@ -1,7 +1,7 @@
 {
 	"name": "openpres-streamdeck",
 	"private": true,
-	"version": "0.1.0",
+	"version": "0.7.0",
 	"description": "Stream Deck plugin for OpenPres: next/previous, clear, go live, props, timers, Bible and more.",
 	"type": "module",
 	"scripts": {
